@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { fadeInUp } from "../../hooks/useRevealAnimation";
+import Reveal from "../Reveal";
 import logoImg from "../../assets/logo.png";
 import styles from "./Footer.module.scss";
 
@@ -16,13 +15,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <motion.div
-          className={styles.top}
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
+        <Reveal className={styles.top}>
           <div className={styles.brand}>
             <a href="#" className={styles.logo}>
               <img src={logoImg} alt="WemaWare" />
@@ -63,7 +56,7 @@ export default function Footer() {
               </svg>
             </a> */}
           </div>
-        </motion.div>
+        </Reveal>
 
         <div className={styles.bottom}>
           <span className={styles.copyright}>

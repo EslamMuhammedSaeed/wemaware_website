@@ -1,6 +1,5 @@
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { fadeInUp } from "../../hooks/useRevealAnimation";
+import Reveal from "../Reveal";
 import {
   submitContact,
   type ContactFieldErrors,
@@ -166,26 +165,18 @@ export default function RequestDemo() {
       <div className={styles.bgGlow} />
 
       <div className={styles.container}>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-        >
+        <Reveal>
           <h2 className={styles.heading}>Request a Demo</h2>
           <p className={styles.subtitle}>
             See how WemaWare can transform your lending operations. Fill out the
             form below and our team will be in touch.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <motion.form
+        <Reveal
+          as="form"
           className={styles.form}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-          custom={0.2}
+          delay={200}
           onSubmit={handleSubmit}
           noValidate
         >
@@ -340,7 +331,7 @@ export default function RequestDemo() {
               </svg>
             )}
           </button>
-        </motion.form>
+        </Reveal>
       </div>
     </section>
   );

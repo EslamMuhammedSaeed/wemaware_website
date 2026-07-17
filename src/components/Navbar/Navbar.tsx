@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import logoImg from "../../assets/logo.png";
 import styles from "./Navbar.module.scss";
 
@@ -15,11 +14,8 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
+      <nav
         className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <div className={styles.container}>
           <a href="#" className={styles.logo}>
@@ -49,7 +45,7 @@ export default function Navbar() {
             <span />
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       <div className={`${styles.mobileMenu} ${mobileOpen ? styles.open : ""}`}>
         {/* <a href="#problem" onClick={() => setMobileOpen(false)}>

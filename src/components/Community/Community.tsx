@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import TextReveal from '../TextReveal';
-import { fadeInUp } from '../../hooks/useRevealAnimation';
+import Reveal from '../Reveal';
 import { useSectionParallax } from '../../hooks/useParallax';
 import styles from './Community.module.scss';
 
@@ -54,15 +54,9 @@ export default function Community() {
     <section id="features" className={styles.community} ref={ref}>
       <motion.div className={styles.container} style={{ y }}>
         <div className={styles.header}>
-          <motion.div
-            className={styles.sectionLabel}
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
+          <Reveal className={styles.sectionLabel}>
             Features & Benefits
-          </motion.div>
+          </Reveal>
           <h2 className={styles.heading}>
             <TextReveal text="Everything You Need to" />
             <br />
@@ -72,34 +66,23 @@ export default function Community() {
               highlightClass={styles.highlight}
             />
           </h2>
-          <motion.p
-            className={styles.subtitle}
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0.2}
-          >
+          <Reveal as="p" className={styles.subtitle} delay={200}>
             WemaWare brings together the tools lenders need to operate efficiently,
             manage risk, and scale their SME portfolios.
-          </motion.p>
+          </Reveal>
         </div>
 
         <div className={styles.grid}>
           {features.map((f, i) => (
-            <motion.div
+            <Reveal
               key={f.title}
               className={styles.card}
-              variants={fadeInUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              custom={i * 0.06}
+              delay={i * 60}
             >
               <span className={styles.cardIcon}>{f.icon}</span>
               <h3 className={styles.cardTitle}>{f.title}</h3>
               <p className={styles.cardDesc}>{f.desc}</p>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </motion.div>

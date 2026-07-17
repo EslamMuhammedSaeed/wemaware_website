@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TextReveal from "../TextReveal";
-import { fadeInUp } from "../../hooks/useRevealAnimation";
+import Reveal from "../Reveal";
 import styles from "./CTA.module.scss";
 
 export default function CTA() {
@@ -11,7 +11,7 @@ export default function CTA() {
     offset: ["start end", "end start"],
   });
 
-  const contentY = useTransform(scrollYProgress, [0, 1], [60, -30]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -30]);
   const glowScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1.2, 0.8]);
 
   return (
@@ -29,26 +29,12 @@ export default function CTA() {
           />
         </h2>
 
-        <motion.p
-          className={styles.subtitle}
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          custom={0.2}
-        >
+        <Reveal as="p" className={styles.subtitle} delay={200}>
           Join forward-thinking lenders who are already using WemaWare to close
           the credit gap and serve small businesses profitably.
-        </motion.p>
+        </Reveal>
 
-        <motion.div
-          className={styles.buttons}
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          custom={0.3}
-        >
+        <Reveal className={styles.buttons} delay={300}>
           <a href="#request-demo" className={styles.btnPrimary}>
             Request a Demo
             <svg
@@ -63,16 +49,9 @@ export default function CTA() {
             </svg>
           </a>
           {/* <button className={styles.btnSecondary}>Contact Sales</button> */}
-        </motion.div>
+        </Reveal>
 
-        <motion.div
-          className={styles.trustRow}
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          custom={0.4}
-        >
+        <Reveal className={styles.trustRow} delay={400}>
           {[
             { value: "Cloud-Based", label: "SaaS Platform" },
             { value: "Weeks", label: "To Launch" },
@@ -84,7 +63,7 @@ export default function CTA() {
               <span className={styles.trustLabel}>{item.label}</span>
             </div>
           ))}
-        </motion.div>
+        </Reveal>
       </motion.div>
     </section>
   );

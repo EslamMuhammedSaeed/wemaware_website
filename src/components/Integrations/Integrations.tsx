@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import TextReveal from '../TextReveal';
-import { fadeInUp } from '../../hooks/useRevealAnimation';
+import Reveal from '../Reveal';
 import { useSectionParallax } from '../../hooks/useParallax';
 import styles from './Integrations.module.scss';
 
@@ -34,15 +34,9 @@ export default function Integrations() {
     <section id="who" className={styles.integrations} ref={ref}>
       <motion.div className={styles.container} style={{ y }}>
         <div className={styles.header}>
-          <motion.div
-            className={styles.sectionLabel}
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
+          <Reveal className={styles.sectionLabel}>
             Ideal For
-          </motion.div>
+          </Reveal>
           <h2 className={styles.heading}>
             <TextReveal text="Built for Lenders Who Serve" />
             <br />
@@ -52,34 +46,23 @@ export default function Integrations() {
               highlightClass={styles.highlight}
             />
           </h2>
-          <motion.p
-            className={styles.subtitle}
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={0.2}
-          >
+          <Reveal as="p" className={styles.subtitle} delay={200}>
             Whether you're a regional bank, a cooperative, an MFI, or a fintech —
             WemaWare adapts to your lending model.
-          </motion.p>
+          </Reveal>
         </div>
 
         <div className={styles.grid}>
           {audiences.map((a, i) => (
-            <motion.div
+            <Reveal
               key={a.title}
               className={styles.card}
-              variants={fadeInUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              custom={i * 0.1}
+              delay={i * 100}
             >
               <span className={styles.cardIcon}>{a.icon}</span>
               <h3 className={styles.cardTitle}>{a.title}</h3>
               <p className={styles.cardDesc}>{a.desc}</p>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </motion.div>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import TextReveal from '../TextReveal';
-import { fadeInUp } from '../../hooks/useRevealAnimation';
+import Reveal from '../Reveal';
 import { useSectionParallax } from '../../hooks/useParallax';
 import styles from './Testimonials.module.scss';
 
@@ -29,15 +29,9 @@ export default function Testimonials() {
     <section id="about" className={styles.testimonials} ref={ref}>
       <motion.div className={styles.container} style={{ y }}>
         <div className={styles.header}>
-          <motion.div
-            className={styles.sectionLabel}
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
+          <Reveal className={styles.sectionLabel}>
             About WemaWare
-          </motion.div>
+          </Reveal>
           <h2 className={styles.heading}>
             <TextReveal text="Technology with" />
             {' '}
@@ -50,13 +44,7 @@ export default function Testimonials() {
         </div>
 
         <div className={styles.aboutContent}>
-          <motion.div
-            className={styles.aboutText}
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
+          <Reveal className={styles.aboutText}>
             <p>
               Small businesses are the engine of emerging economies — yet most lack access
               to the structured, affordable capital they need to grow. Traditional banks
@@ -72,7 +60,7 @@ export default function Testimonials() {
               expertise in small business finance with modern cloud architecture to deliver a
               platform that scales with our clients' ambitions.
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* <div className={styles.valuesGrid}>
             {values.map((v, i) => (

@@ -1,11 +1,6 @@
 import { motion } from "framer-motion";
 import TextReveal from "../TextReveal";
-import {
-  fadeInUp,
-  slideInLeft,
-  slideInRight,
-  // scaleIn,
-} from "../../hooks/useRevealAnimation";
+import Reveal from "../Reveal";
 import { useSectionParallax } from "../../hooks/useParallax";
 import styles from "./Features.module.scss";
 
@@ -135,15 +130,9 @@ export default function Features() {
         {/* The Solution */}
         <div className={styles.solutionSection} id="solution">
           <div className={styles.solutionHeader}>
-            <motion.div
-              className={styles.sectionLabel}
-              variants={fadeInUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
+            <Reveal className={styles.sectionLabel}>
               Solution
-            </motion.div>
+            </Reveal>
             <h2 className={styles.solutionHeading}>
               <TextReveal text="End-to-End Lending," />
               <br />
@@ -153,36 +142,26 @@ export default function Features() {
                 highlightClass={styles.highlight}
               />
             </h2>
-            <motion.p
-              className={styles.solutionSubtitle}
-              variants={fadeInUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={0.2}
-            >
+            <Reveal as="p" className={styles.solutionSubtitle} delay={200}>
               WemaWare provides lenders with a single, cloud-based platform to
               manage the entire loan lifecycle — from origination to settlement.
-            </motion.p>
+            </Reveal>
           </div>
 
           <div className={styles.solutionTimeline}>
             {solutions.map((s, i) => (
-              <motion.div
+              <Reveal
                 key={s.title}
                 className={styles.solutionStep}
-                variants={i % 2 === 0 ? slideInLeft : slideInRight}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                custom={i * 0.1}
+                variant={i % 2 === 0 ? "left" : "right"}
+                delay={i * 100}
               >
                 <div className={styles.stepNumber}>{s.step}</div>
                 <div className={styles.stepContent}>
                   <h3 className={styles.stepTitle}>{s.title}</h3>
                   <p className={styles.stepDesc}>{s.desc}</p>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>

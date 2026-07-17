@@ -9,10 +9,25 @@
   padding: $spacing-sm $spacing-md;
   transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
 
+  // CSS entrance (no JS/RAF dependency, so it can't get stuck hidden on iOS).
+  // Base state is visible; the animation is a pure enhancement.
+  @media (prefers-reduced-motion: no-preference) {
+    animation: navbarSlideIn 0.6s ease-out;
+  }
+
   &.scrolled {
     background: rgba($color-white, 0.9);
     backdrop-filter: blur(20px);
     box-shadow: $shadow-sm;
+  }
+}
+
+@keyframes navbarSlideIn {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 

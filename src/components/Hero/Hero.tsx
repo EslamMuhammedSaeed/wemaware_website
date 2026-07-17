@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TextReveal from "../TextReveal";
-import { fadeInUp, fadeIn } from "../../hooks/useRevealAnimation";
+import Reveal from "../Reveal";
 import styles from "./Hero.module.scss";
 import mainImg from "../../assets/main_image_5.png";
 import logo from "../../assets/logo.png";
@@ -27,17 +27,11 @@ export default function Hero() {
         style={{ scale: bgGlowScale }}
       />
 
-      <motion.div
-        className={styles.heroLogo}
-        variants={fadeIn}
-        initial="hidden"
-        animate="visible"
-        custom={0.2}
-      >
+      <Reveal className={styles.heroLogo} variant="fade" immediate delay={200}>
         {/* <span className={styles.dot} />
         SME Lending Platform */}
         <img src={logo} alt="WemaWare" />
-      </motion.div>
+      </Reveal>
 
       <h1 className={styles.heading}>
         <TextReveal text="Built to Empower" immediate />
@@ -50,25 +44,13 @@ export default function Hero() {
         />
       </h1>
 
-      <motion.p
-        className={styles.subtitle}
-        variants={fadeInUp}
-        initial="hidden"
-        animate="visible"
-        custom={0.4}
-      >
+      <Reveal as="p" className={styles.subtitle} immediate delay={400}>
         A cloud-based platform that gives lenders everything they need to
         originate, underwrite, and manage SME loans — closing the $5+ trillion
         credit gap in growth markets.
-      </motion.p>
+      </Reveal>
 
-      <motion.div
-        className={styles.buttons}
-        variants={fadeInUp}
-        initial="hidden"
-        animate="visible"
-        custom={0.6}
-      >
+      <Reveal className={styles.buttons} immediate delay={600}>
         <a href="#request-demo" className={styles.btnPrimary}>
           Request a Demo
           <svg
@@ -83,16 +65,10 @@ export default function Hero() {
           </svg>
         </a>
         {/* <button className={styles.btnSecondary}>See How It Works</button> */}
-      </motion.div>
+      </Reveal>
 
       <motion.div className={styles.preview} style={{ y: previewY }}>
-        <motion.div
-          className={styles.previewInner}
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.8}
-        >
+        <Reveal className={styles.previewInner} immediate delay={800}>
           <div className={styles.previewToolbar}>
             <span />
             <span />
@@ -151,7 +127,7 @@ export default function Hero() {
             </div> */}
             <img src={mainImg} alt="WemaWare" />
           </div>
-        </motion.div>
+        </Reveal>
       </motion.div>
     </section>
   );

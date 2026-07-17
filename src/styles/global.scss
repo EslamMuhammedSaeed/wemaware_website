@@ -75,3 +75,60 @@ input, textarea {
     background: $color-text-muted;
   }
 }
+
+/**
+ * Reveal-on-scroll system (see hooks/useReveal.ts + components/Reveal.tsx).
+ *
+ * Content is fully visible by default. The hidden initial state only applies
+ * when motion is allowed, and JS adds `.is-revealed` (with layered fallbacks)
+ * to play a pure-CSS transition. Because visibility is declarative CSS rather
+ * than a JS animation loop, it can never get stuck hidden on iOS Safari.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal-up {
+    transform: translateY(40px);
+  }
+
+  .reveal-left {
+    transform: translateX(-60px);
+  }
+
+  .reveal-right {
+    transform: translateX(60px);
+  }
+
+  .reveal-scale {
+    transform: scale(0.92);
+  }
+
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  // Word-by-word stagger for headings (TextReveal).
+  .reveal-words .reveal-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition-delay: calc(var(--i, 0) * 80ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal-words.is-revealed .reveal-word {
+    opacity: 1;
+    transform: none;
+  }
+}

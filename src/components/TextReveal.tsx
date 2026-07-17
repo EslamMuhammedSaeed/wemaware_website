@@ -1,17 +1,19 @@
-import { motion } from 'framer-motion';
-import { wordReveal, wordChild } from '../hooks/useRevealAnimation';
+import type { CSSProperties } from 'react';
+import { useReveal } from '../hooks/useReveal';
 
 interface TextRevealProps {
   text: string;
   className?: string;
   highlightWord?: string;
   highlightClass?: string;
-  /** Animate on mount instead of on viewport entry. Use for above-the-fold
-   *  text: iOS Safari can delay IntersectionObserver until user interaction,
-   *  leaving whileInView content invisible. */
+  /** Animate on mount instead of on viewport entry (above-the-fold text). */
   immediate?: boolean;
 }
 
+/**
+ * Reveals text word-by-word with a CSS stagger. Uses useReveal so it never
+ * gets stuck hidden on iOS Safari (unlike framer-motion's whileInView).
+ */
 export default function TextReveal({
   text,
   className = '',
@@ -19,30 +21,24 @@ export default function TextReveal({
   highlightClass = '',
   immediate = false,
 }: TextRevealProps) {
+  const ref = useReveal<HTMLSpanElement>({ immediate });
   const words = text.split(' ');
 
   return (
-    <motion.span
-      className={className}
-      variants={wordReveal}
-      initial="hidden"
-      {...(immediate
-        ? { animate: 'visible' }
-        : {
-            whileInView: 'visible',
-            viewport: { once: true, amount: 0.2, margin: '0px 0px 100px 0px' },
-          })}
-    >
-      {words.map((word, i) => (
-        <motion.span
-          key={i}
-          variants={wordChild}
-          style={{ display: 'inline-block', marginRight: '0.3em' }}
-          className={highlightWord && word.replace(/[^a-zA-Z]/g, '') === highlightWord ? highlightClass : ''}
-        >
-          {word}
-        </motion.span>
-      ))}
-    </motion.span>
+    <span ref={ref} className={`reveal-words ${className}`.trim()}>
+      {words.map((word, i) => {
+        const isHighlight =
+          highlightWord && word.replace(/[^a-zA-Z]/g, '') === highlightWord;
+        return (
+          <span
+            key={i}
+            className={`reveal-word ${isHighlight ? highlightClass : ''}`.trim()}
+            style={{ '--i': i, marginRight: '0.3em' } as CSSProperties}
+          >
+            {word}
+          </span>
+        );
+      })}
+    </span>
   );
 }
