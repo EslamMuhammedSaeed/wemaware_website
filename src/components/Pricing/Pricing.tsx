@@ -70,8 +70,7 @@ export default function Pricing() {
               className={`${styles.card} ${plan.popular ? styles.cardPopular : ''}`}
               variants={fadeInUp}
               initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
+              animate="visible"
               custom={i * 0.1}
             >
               {plan.popular && <div className={styles.popularBadge}>Popular</div>}

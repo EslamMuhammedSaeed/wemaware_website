@@ -139,8 +139,7 @@ export default function Features() {
               className={styles.sectionLabel}
               variants={fadeInUp}
               initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
+              animate="visible"
             >
               Solution
             </motion.div>
@@ -157,8 +156,7 @@ export default function Features() {
               className={styles.solutionSubtitle}
               variants={fadeInUp}
               initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
+              animate="visible"
               custom={0.2}
             >
               WemaWare provides lenders with a single, cloud-based platform to
@@ -173,8 +171,7 @@ export default function Features() {
                 className={styles.solutionStep}
                 variants={i % 2 === 0 ? slideInLeft : slideInRight}
                 initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
+                animate="visible"
                 custom={i * 0.1}
               >
                 <div className={styles.stepNumber}>{s.step}</div>

@@ -148,7 +148,12 @@ export default function Hero() {
                 </div>
               </div>
             </div> */}
-            <img src={mainImg} alt="WemaWare" />
+            <img
+              src={mainImg}
+              alt="WemaWare"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
         </motion.div>
       </motion.div>
