@@ -37,8 +37,6 @@ export function useTextReveal() {
 export function useSectionParallax(): {
   ref: React.RefObject<HTMLDivElement | null>;
   scrollYProgress: MotionValue<number>;
-  opacity: MotionValue<number>;
-  scale: MotionValue<number>;
   y: MotionValue<number>;
 } {
   const ref = useRef<HTMLDivElement>(null);
@@ -47,9 +45,10 @@ export function useSectionParallax(): {
     offset: ['start end', 'end start'],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.95, 1, 1, 0.95]);
-  const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [60, 0, 0, -60]);
+  // Entry values must stay neutral (visible, unshifted): iOS Safari can serve
+  // stale scroll measurements until a layout/interaction event, which would
+  // otherwise leave sections stuck hidden/offset (white-page bug).
+  const y = useTransform(scrollYProgress, [0, 0.8, 1], [0, 0, -60]);
 
-  return { ref, scrollYProgress, opacity, scale, y };
+  return { ref, scrollYProgress, y };
 }

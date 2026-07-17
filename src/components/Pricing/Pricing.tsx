@@ -39,11 +39,11 @@ function CheckIcon() {
 
 export default function Pricing() {
   const [yearly, setYearly] = useState(false);
-  const { ref, opacity, y } = useSectionParallax();
+  const { ref, y } = useSectionParallax();
 
   return (
     <section id="pricing" className={styles.pricing} ref={ref}>
-      <motion.div className={styles.container} style={{ opacity, y }}>
+      <motion.div className={styles.container} style={{ y }}>
         <div className={styles.header}>
           <h2 className={styles.heading}>
             <TextReveal text="Flexible Pricing Plans" />

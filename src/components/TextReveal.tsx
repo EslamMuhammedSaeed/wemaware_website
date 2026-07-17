@@ -6,6 +6,10 @@ interface TextRevealProps {
   className?: string;
   highlightWord?: string;
   highlightClass?: string;
+  /** Animate on mount instead of on viewport entry. Use for above-the-fold
+   *  text: iOS Safari can delay IntersectionObserver until user interaction,
+   *  leaving whileInView content invisible. */
+  immediate?: boolean;
 }
 
 export default function TextReveal({
@@ -13,6 +17,7 @@ export default function TextReveal({
   className = '',
   highlightWord,
   highlightClass = '',
+  immediate = false,
 }: TextRevealProps) {
   const words = text.split(' ');
 
@@ -21,8 +26,12 @@ export default function TextReveal({
       className={className}
       variants={wordReveal}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
+      {...(immediate
+        ? { animate: 'visible' }
+        : {
+            whileInView: 'visible',
+            viewport: { once: true, amount: 0.2, margin: '0px 0px 100px 0px' },
+          })}
     >
       {words.map((word, i) => (
         <motion.span

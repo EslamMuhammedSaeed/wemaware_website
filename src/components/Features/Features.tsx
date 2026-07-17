@@ -61,11 +61,11 @@ const solutions = [
 ];
 
 export default function Features() {
-  const { ref, opacity, y } = useSectionParallax();
+  const { ref, y } = useSectionParallax();
 
   return (
     <section id="problem" className={styles.features} ref={ref}>
-      <motion.div className={styles.container} style={{ opacity, y }}>
+      <motion.div className={styles.container} style={{ y }}>
         {/* The Problem */}
         {/* <div className={styles.problemSection}>
           <div className={styles.problemHeader}>

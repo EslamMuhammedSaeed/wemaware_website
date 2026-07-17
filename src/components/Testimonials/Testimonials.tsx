@@ -23,11 +23,11 @@ import styles from './Testimonials.module.scss';
 // ];
 
 export default function Testimonials() {
-  const { ref, opacity, y } = useSectionParallax();
+  const { ref, y } = useSectionParallax();
 
   return (
     <section id="about" className={styles.testimonials} ref={ref}>
-      <motion.div className={styles.container} style={{ opacity, y }}>
+      <motion.div className={styles.container} style={{ y }}>
         <div className={styles.header}>
           <motion.div
             className={styles.sectionLabel}

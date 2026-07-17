@@ -28,11 +28,11 @@ const audiences = [
 ];
 
 export default function Integrations() {
-  const { ref, opacity, y } = useSectionParallax();
+  const { ref, y } = useSectionParallax();
 
   return (
     <section id="who" className={styles.integrations} ref={ref}>
-      <motion.div className={styles.container} style={{ opacity, y }}>
+      <motion.div className={styles.container} style={{ y }}>
         <div className={styles.header}>
           <motion.div
             className={styles.sectionLabel}

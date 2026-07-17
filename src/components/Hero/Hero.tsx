@@ -40,12 +40,13 @@ export default function Hero() {
       </motion.div>
 
       <h1 className={styles.heading}>
-        <TextReveal text="Built to Empower" />
+        <TextReveal text="Built to Empower" immediate />
         <br />
         <TextReveal
           text="Intelligent Lending"
           highlightWord="Lending"
           highlightClass={styles.highlight}
+          immediate
         />
       </h1>
 
