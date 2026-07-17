@@ -33,7 +33,8 @@ export default function Testimonials() {
             className={styles.sectionLabel}
             variants={fadeInUp}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true }}
           >
             About WemaWare
           </motion.div>
@@ -53,7 +54,8 @@ export default function Testimonials() {
             className={styles.aboutText}
             variants={fadeInUp}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true }}
           >
             <p>
               Small businesses are the engine of emerging economies — yet most lack access

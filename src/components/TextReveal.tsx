@@ -21,7 +21,8 @@ export default function TextReveal({
       className={className}
       variants={wordReveal}
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.5 }}
     >
       {words.map((word, i) => (
         <motion.span

@@ -168,7 +168,8 @@ export default function RequestDemo() {
       <div className={styles.container}>
         <motion.div
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true }}
           variants={fadeInUp}
         >
           <h2 className={styles.heading}>Request a Demo</h2>
@@ -181,7 +182,8 @@ export default function RequestDemo() {
         <motion.form
           className={styles.form}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true }}
           variants={fadeInUp}
           custom={0.2}
           onSubmit={handleSubmit}

@@ -33,7 +33,8 @@ export default function CTA() {
           className={styles.subtitle}
           variants={fadeInUp}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true }}
           custom={0.2}
         >
           Join forward-thinking lenders who are already using WemaWare to close
@@ -44,7 +45,8 @@ export default function CTA() {
           className={styles.buttons}
           variants={fadeInUp}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true }}
           custom={0.3}
         >
           <a href="#request-demo" className={styles.btnPrimary}>
@@ -67,7 +69,8 @@ export default function CTA() {
           className={styles.trustRow}
           variants={fadeInUp}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true }}
           custom={0.4}
         >
           {[

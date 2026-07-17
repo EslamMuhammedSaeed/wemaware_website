@@ -47,14 +47,9 @@ export function useSectionParallax(): {
     offset: ['start end', 'end start'],
   });
 
-  // Content must always be visible: iOS Safari fails to measure the scroll
-  // offset on first paint, which would otherwise leave these values at their
-  // scroll=0 state (opacity 0) and render sections as a white page until a
-  // repaint/resize forces a re-measure. Keep them constant so visibility never
-  // depends on a scroll measurement.
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 1]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.95, 1, 1, 0.95]);
+  const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [60, 0, 0, -60]);
 
   return { ref, scrollYProgress, opacity, scale, y };
 }

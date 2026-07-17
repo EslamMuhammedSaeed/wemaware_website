@@ -38,7 +38,8 @@ export default function Integrations() {
             className={styles.sectionLabel}
             variants={fadeInUp}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true }}
           >
             Ideal For
           </motion.div>
@@ -55,7 +56,8 @@ export default function Integrations() {
             className={styles.subtitle}
             variants={fadeInUp}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true }}
             custom={0.2}
           >
             Whether you're a regional bank, a cooperative, an MFI, or a fintech —
@@ -70,7 +72,8 @@ export default function Integrations() {
               className={styles.card}
               variants={fadeInUp}
               initial="hidden"
-              animate="visible"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
               custom={i * 0.1}
             >
               <span className={styles.cardIcon}>{a.icon}</span>

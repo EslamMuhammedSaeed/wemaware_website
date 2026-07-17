@@ -20,7 +20,8 @@ export default function Footer() {
           className={styles.top}
           variants={fadeInUp}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true }}
         >
           <div className={styles.brand}>
             <a href="#" className={styles.logo}>

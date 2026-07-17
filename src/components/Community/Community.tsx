@@ -58,7 +58,8 @@ export default function Community() {
             className={styles.sectionLabel}
             variants={fadeInUp}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true }}
           >
             Features & Benefits
           </motion.div>
@@ -75,7 +76,8 @@ export default function Community() {
             className={styles.subtitle}
             variants={fadeInUp}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true }}
             custom={0.2}
           >
             WemaWare brings together the tools lenders need to operate efficiently,
@@ -90,7 +92,8 @@ export default function Community() {
               className={styles.card}
               variants={fadeInUp}
               initial="hidden"
-              animate="visible"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
               custom={i * 0.06}
             >
               <span className={styles.cardIcon}>{f.icon}</span>
