@@ -14,9 +14,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav
-        className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}
-      >
+      <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
         <div className={styles.container}>
           <a href="#" className={styles.logo}>
             <img src={logoImg} alt="WemaWare" />
@@ -37,7 +35,9 @@ export default function Navbar() {
           </div>
 
           <div
-            className={`${styles.mobileToggle} ${mobileOpen ? styles.open : ""}`}
+            className={`${styles.mobileToggle} ${
+              mobileOpen ? styles.open : ""
+            }`}
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             <span />
