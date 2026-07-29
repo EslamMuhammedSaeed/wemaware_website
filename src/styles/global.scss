@@ -17,6 +17,21 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+#product-overview,
+#solution,
+#products-pricing,
+#how-it-works,
+#faq,
+#request-demo {
+  scroll-margin-top: 110px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   font-family: $font-primary;
   background-color: $color-bg;
@@ -30,7 +45,8 @@ a {
   color: inherit;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
@@ -48,7 +64,8 @@ button {
   background: none;
 }
 
-input, textarea {
+input,
+textarea {
   font-family: inherit;
   outline: none;
   border: none;

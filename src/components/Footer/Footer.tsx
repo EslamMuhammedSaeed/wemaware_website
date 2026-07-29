@@ -1,14 +1,17 @@
 import Reveal from "../Reveal";
 import logoImg from "../../assets/logo.png";
+import {
+  pilotAccessHref,
+  siteNavigationLinks,
+} from "../../constants/siteNavigation";
 import styles from "./Footer.module.scss";
 
-const navLinks = [
-  // { label: "The Problem", href: "#problem" },
-  { label: "Solution", href: "#solution" },
-  { label: "Features", href: "#features" },
-  { label: "Ideal For", href: "#who" },
-  { label: "About", href: "#about" },
-  { label: "Request Demo", href: "#request-demo" },
+const footerNavigationLinks = [
+  ...siteNavigationLinks,
+  {
+    label: "Apply for Pilot Access",
+    href: pilotAccessHref,
+  },
 ];
 
 export default function Footer() {
@@ -17,45 +20,25 @@ export default function Footer() {
       <div className={styles.container}>
         <Reveal className={styles.top}>
           <div className={styles.brand}>
-            <a href="#" className={styles.logo}>
+            <a href="#" className={styles.logo} aria-label="WemaWare home">
               <img src={logoImg} alt="WemaWare" />
             </a>
+
             <p className={styles.brandDesc}>
               Empowering lenders in growth markets to profitably serve small
               businesses with intelligent, end-to-end loan management.
             </p>
           </div>
 
-          <nav className={styles.nav}>
-            {navLinks.map((link) => (
-              <a key={link.label} href={link.href}>
+          <nav className={styles.nav} aria-label="Footer navigation">
+            {footerNavigationLinks.map((link) => (
+              <a key={`${link.label}-${link.href}`} href={link.href}>
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className={styles.socials}>
-            {/* <a href="#" aria-label="Twitter">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5 0-.28-.03-.56-.08-.83A7.72 7.72 0 0023 3z" />
-              </svg>
-            </a>
-            <a href="#" aria-label="LinkedIn">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" />
-              </svg>
-            </a> */}
-          </div>
+          <div className={styles.socials} />
         </Reveal>
 
         <div className={styles.bottom}>

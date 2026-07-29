@@ -1,5 +1,9 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import logoImg from "../../assets/logo.png";
+import {
+  pilotAccessHref,
+  siteNavigationLinks,
+} from "../../constants/siteNavigation";
 import styles from "./Navbar.module.scss";
 
 export default function Navbar() {
@@ -7,68 +11,90 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
+
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+  };
 
   return (
     <>
-      <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
+      <nav
+        className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}
+        aria-label="Primary navigation"
+      >
         <div className={styles.container}>
-          <a href="#" className={styles.logo}>
+          <a
+            href="#"
+            className={styles.logo}
+            aria-label="WemaWare home"
+            onClick={closeMobileMenu}
+          >
             <img src={logoImg} alt="WemaWare" />
           </a>
 
           <div className={styles.navLinks}>
-            {/* <a href="#problem">The Problem</a> */}
-            <a href="#problem">Solution</a>
-            <a href="#features">Features</a>
-            <a href="#who">Ideal For</a>
-            <a href="#about">About</a>
+            {siteNavigationLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
           </div>
 
           <div className={styles.cta}>
-            <a href="#request-demo" className={styles.ctaButton}>
-              Request Demo
+            <a href={pilotAccessHref} className={styles.ctaButton}>
+              Apply for Pilot Access
             </a>
           </div>
 
-          <div
+          <button
+            type="button"
             className={`${styles.mobileToggle} ${
               mobileOpen ? styles.open : ""
             }`}
-            onClick={() => setMobileOpen(!mobileOpen)}
+            onClick={() => {
+              setMobileOpen((currentValue) => !currentValue);
+            }}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             <span />
             <span />
             <span />
-          </div>
+          </button>
         </div>
       </nav>
 
-      <div className={`${styles.mobileMenu} ${mobileOpen ? styles.open : ""}`}>
-        {/* <a href="#problem" onClick={() => setMobileOpen(false)}>
-          The Problem
-        </a> */}
-        <a href="#solution" onClick={() => setMobileOpen(false)}>
-          Solution
-        </a>
-        <a href="#features" onClick={() => setMobileOpen(false)}>
-          Features
-        </a>
-        <a href="#who" onClick={() => setMobileOpen(false)}>
-          Ideal For
-        </a>
-        <a href="#about" onClick={() => setMobileOpen(false)}>
-          About
-        </a>
+      <div
+        id="mobile-navigation"
+        className={`${styles.mobileMenu} ${mobileOpen ? styles.open : ""}`}
+      >
+        {siteNavigationLinks.map((link) => (
+          <a key={link.href} href={link.href} onClick={closeMobileMenu}>
+            {link.label}
+          </a>
+        ))}
+
         <a
-          href="#request-demo"
+          href={pilotAccessHref}
           className={styles.mobileCtaButton}
-          onClick={() => setMobileOpen(false)}
+          onClick={closeMobileMenu}
         >
-          Request Demo
+          Apply for Pilot Access
         </a>
       </div>
     </>
