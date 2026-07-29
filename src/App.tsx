@@ -6,6 +6,7 @@ import Community from "./components/Community/Community";
 import Integrations from "./components/Integrations/Integrations";
 import Testimonials from "./components/Testimonials/Testimonials";
 import CTA from "./components/CTA/CTA";
+import HowItWorks from "./components/HowItWorks/HowItWorks";
 import FAQ from "./components/FAQ/FAQ";
 import RequestDemo from "./components/RequestDemo/RequestDemo";
 import Footer from "./components/Footer/Footer";
@@ -23,6 +24,7 @@ export default function App() {
         <Integrations />
         <Testimonials />
         <CTA />
+        <HowItWorks />
         <FAQ />
         <RequestDemo />
       </main>
