@@ -1,0 +1,413 @@
+@use "../../styles/variables" as *;
+
+.faq {
+    position: relative;
+    overflow: hidden;
+    padding: $spacing-4xl $container-padding;
+    scroll-margin-top: 100px;
+
+    background:
+        radial-gradient(circle at 15% 15%,
+            rgba($color-teal, 0.09),
+            transparent 30%),
+        radial-gradient(circle at 85% 75%,
+            rgba($color-navy, 0.06),
+            transparent 32%),
+        $color-bg;
+
+    @include respond-to(tablet) {
+        padding-top: $spacing-3xl;
+        padding-bottom: $spacing-3xl;
+    }
+
+    @include respond-to(mobile) {
+        padding-right: $spacing-sm;
+        padding-left: $spacing-sm;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.header {
+    max-width: 760px;
+    margin: 0 auto $spacing-2xl;
+    text-align: center;
+
+    @include respond-to(mobile) {
+        margin-bottom: $spacing-xl;
+    }
+}
+
+.sectionLabel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: $spacing-sm;
+    padding: 0.4rem 0.9rem;
+
+    color: $color-teal-dark;
+    background: $color-primary-muted;
+
+    border: 1px solid rgba($color-teal, 0.22);
+    border-radius: $radius-full;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.heading {
+    margin-bottom: $spacing-md;
+
+    color: $color-text;
+
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+
+    .highlight {
+        font-family: $font-display;
+        font-style: italic;
+        font-weight: 400;
+
+        background: $gradient-brand;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    @include respond-to(mobile) {
+        font-size: clamp(2rem, 10vw, 2.7rem);
+
+        br {
+            display: none;
+        }
+    }
+}
+
+.subtitle {
+    max-width: 680px;
+    margin: 0 auto;
+
+    color: $color-text-secondary;
+
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    line-height: 1.75;
+
+    @include respond-to(mobile) {
+        font-size: 0.92rem;
+        line-height: 1.65;
+    }
+}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.item {
+    overflow: hidden;
+
+    background: rgba($color-white, 0.94);
+
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+
+    box-shadow: 0 8px 28px rgba($color-navy-dark, 0.055);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+    &:hover {
+        border-color: rgba($color-teal, 0.38);
+        box-shadow: 0 12px 34px rgba($color-navy-dark, 0.09);
+    }
+
+    &.open {
+        border-color: rgba($color-teal, 0.5);
+
+        box-shadow:
+            0 0 0 4px rgba($color-teal, 0.06),
+            0 14px 36px rgba($color-navy-dark, 0.1);
+
+        .trigger {
+            color: $color-teal-dark;
+            background: linear-gradient(135deg,
+                    rgba($color-teal, 0.08),
+                    rgba($color-navy, 0.025));
+        }
+
+        .questionNumber {
+            color: $color-white;
+            background: $gradient-brand;
+            border-color: transparent;
+        }
+
+        .icon {
+            color: $color-white;
+            background: $gradient-brand;
+            border-color: transparent;
+
+            span:last-child {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+        }
+    }
+}
+
+.question {
+    margin: 0;
+}
+
+.trigger {
+    width: 100%;
+    min-height: 82px;
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $spacing-md;
+
+    padding: $spacing-md $spacing-lg;
+
+    color: $color-text;
+    background: transparent;
+
+    border: 0;
+
+    cursor: pointer;
+
+    font: inherit;
+    text-align: left;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease;
+
+    &:focus-visible {
+        outline: 3px solid rgba($color-teal, 0.45);
+        outline-offset: -3px;
+    }
+
+    @include respond-to(mobile) {
+        min-height: 72px;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: $spacing-sm;
+        padding: $spacing-sm $spacing-md;
+    }
+}
+
+.questionNumber {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: $color-teal-dark;
+    background: $color-primary-muted;
+
+    border: 1px solid rgba($color-teal, 0.2);
+    border-radius: 50%;
+
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+
+    @include respond-to(mobile) {
+        width: 32px;
+        height: 32px;
+        font-size: 0.65rem;
+    }
+}
+
+.questionText {
+    min-width: 0;
+
+    font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+    font-weight: 650;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+
+    @include respond-to(mobile) {
+        font-size: 0.9rem;
+    }
+}
+
+.icon {
+    position: relative;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: $color-teal-dark;
+    background: $color-white;
+
+    border: 1px solid rgba($color-teal, 0.25);
+    border-radius: 50%;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+
+    span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+
+        width: 12px;
+        height: 2px;
+
+        background: currentColor;
+        border-radius: $radius-full;
+
+        transform: translate(-50%, -50%);
+        transition: transform 0.3s ease;
+
+        &:last-child {
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+    }
+
+    @include respond-to(mobile) {
+        width: 30px;
+        height: 30px;
+
+        span {
+            width: 10px;
+        }
+    }
+}
+
+.answerWrapper {
+    overflow: hidden;
+    border-top: 1px solid rgba($color-teal, 0.13);
+    will-change: height, opacity;
+}
+
+.answer {
+    padding: $spacing-lg;
+    padding-left: calc($spacing-lg + 38px + $spacing-md);
+
+    background: rgba($color-primary-muted, 0.35);
+
+    p {
+        max-width: 760px;
+        margin: 0;
+
+        color: $color-text-secondary;
+
+        font-size: 0.92rem;
+        line-height: 1.75;
+    }
+
+    @include respond-to(mobile) {
+        padding: $spacing-md;
+
+        p {
+            font-size: 0.86rem;
+            line-height: 1.7;
+        }
+    }
+}
+
+.footerNote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-lg;
+
+    margin-top: $spacing-xl;
+    padding: $spacing-lg;
+
+    background: linear-gradient(135deg,
+            rgba($color-teal, 0.09),
+            rgba($color-navy, 0.04));
+
+    border: 1px solid rgba($color-teal, 0.2);
+    border-radius: $radius-xl;
+
+    box-shadow: 0 12px 34px rgba($color-navy-dark, 0.07);
+
+    p {
+        margin: 0;
+
+        color: $color-text;
+
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    a {
+        flex-shrink: 0;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: $spacing-xs;
+
+        padding: 0.8rem 1.3rem;
+
+        color: $color-white;
+        background: $gradient-brand;
+
+        border-radius: $radius-full;
+
+        font-size: 0.82rem;
+        font-weight: 700;
+
+        box-shadow: 0 7px 20px rgba($color-teal, 0.24);
+
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 11px 28px rgba($color-teal, 0.34);
+        }
+    }
+
+    @include respond-to(tablet) {
+        align-items: flex-start;
+        flex-direction: column;
+
+        a {
+            width: 100%;
+        }
+    }
+
+    @include respond-to(mobile) {
+        padding: $spacing-md;
+
+        p {
+            font-size: 0.88rem;
+        }
+    }
+}

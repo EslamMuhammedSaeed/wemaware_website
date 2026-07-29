@@ -55,11 +55,6 @@ export default function ProductsPricing() {
 
               <h3>Compare every plan capability</h3>
             </div>
-
-            <p>
-              Review the limits, support level, and included capabilities across
-              all five plans.
-            </p>
           </div>
 
           {/* Desktop comparison table */}
