@@ -11,6 +11,26 @@ const audiences = [
     desc: "Commercial and regional banks seeking to profitably enter or expand their SME lending portfolios with lower operational risk.",
   },
   {
+    icon: "⚡",
+    title: "Neobanks & Fintech Lenders",
+    desc: "Launch and scale SME credit products without rebuilding origination, underwriting, and servicing infrastructure from scratch.",
+  },
+  {
+    icon: "💳",
+    title: "Non-Deposit Taking Credit Providers",
+    desc: "Standardize credit operations, approval flows, collections, and portfolio reporting across fast-growing loan books.",
+  },
+  {
+    icon: "🏦",
+    title: "Microfinance Institutions (MFIs)",
+    desc: "Move beyond short-tenor microloans into structured, higher-value SME credit with stronger controls and portfolio monitoring.",
+  },
+  {
+    icon: "🚚",
+    title: "Trade Finance & Supply Chain Lenders",
+    desc: "Support invoice-backed, supplier, distributor, and working-capital lending with configurable workflow rules.",
+  },
+  {
     icon: "💰",
     title: "Microfinance Institutions",
     desc: "MFIs looking to move beyond short-term micro-loans and offer structured growth capital products to small businesses.",
