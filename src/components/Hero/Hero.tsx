@@ -6,11 +6,18 @@ import styles from "./Hero.module.scss";
 import mainImg from "../../assets/main_image_5.png";
 import logo from "../../assets/logo.png";
 import productVideo from "../../assets/videos/product-overview.mp4";
+import {
+  trackApplyForPilotClick,
+  trackProductOverviewClick,
+  trackProductVideoPlay,
+  trackProductVideoProgress,
+} from "../../lib/analytics/analytics";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-
+  const videoPlayTrackedRef = useRef(false);
+  const trackedProgressRef = useRef<Set<25 | 50 | 100>>(new Set());
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -22,9 +29,10 @@ export default function Hero() {
 
   const previewY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const bgGlowScale = useTransform(scrollYProgress, [0, 1], [1, 1.5]);
-
   const handlePlayVideo = async () => {
     if (!videoRef.current) return;
+
+    void trackProductOverviewClick("hero_video_play_button");
 
     try {
       await videoRef.current.play();
@@ -36,15 +44,49 @@ export default function Hero() {
   const handleVideoPlay = () => {
     setIsPlaying(true);
     setHasStarted(true);
+
+    if (!videoPlayTrackedRef.current) {
+      videoPlayTrackedRef.current = true;
+
+      void trackProductVideoPlay("native_video_controls");
+    }
   };
 
   const handleVideoPause = () => {
     setIsPlaying(false);
   };
 
+  const handleVideoTimeUpdate = () => {
+    const video = videoRef.current;
+
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) {
+      return;
+    }
+
+    const progressPercentage = (video.currentTime / video.duration) * 100;
+
+    const thresholds = [25, 50] as const;
+
+    thresholds.forEach((threshold) => {
+      const alreadyTracked = trackedProgressRef.current.has(threshold);
+
+      if (progressPercentage >= threshold && !alreadyTracked) {
+        trackedProgressRef.current.add(threshold);
+
+        void trackProductVideoProgress(threshold);
+      }
+    });
+  };
+
   const handleVideoEnded = () => {
     setIsPlaying(false);
     setHasStarted(false);
+
+    if (!trackedProgressRef.current.has(100)) {
+      trackedProgressRef.current.add(100);
+
+      void trackProductVideoProgress(100);
+    }
 
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
@@ -103,7 +145,13 @@ export default function Hero() {
         </div>
 
         <div className={styles.buttons}>
-          <a href="#request-demo" className={styles.btnPrimary}>
+          <a
+            href="#request-demo"
+            className={styles.btnPrimary}
+            onClick={() => {
+              void trackApplyForPilotClick("hero");
+            }}
+          >
             Apply for Pilot Access
             <svg
               width="16"
@@ -118,7 +166,13 @@ export default function Hero() {
             </svg>
           </a>
 
-          <a href="#product-overview" className={styles.btnSecondary}>
+          <a
+            href="#product-overview"
+            className={styles.btnSecondary}
+            onClick={() => {
+              void trackProductOverviewClick("hero_secondary_cta");
+            }}
+          >
             <svg
               width="17"
               height="17"
@@ -172,6 +226,7 @@ export default function Hero() {
                   playsInline
                   onPlay={handleVideoPlay}
                   onPause={handleVideoPause}
+                  onTimeUpdate={handleVideoTimeUpdate}
                   onEnded={handleVideoEnded}
                   onError={handleVideoError}
                 >

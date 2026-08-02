@@ -4,6 +4,7 @@ import {
   pilotAccessHref,
   siteNavigationLinks,
 } from "../../constants/siteNavigation";
+import { trackApplyForPilotClick } from "../../lib/analytics/analytics";
 import styles from "./Footer.module.scss";
 
 const footerNavigationLinks = [
@@ -31,11 +32,25 @@ export default function Footer() {
           </div>
 
           <nav className={styles.nav} aria-label="Footer navigation">
-            {footerNavigationLinks.map((link) => (
-              <a key={`${link.label}-${link.href}`} href={link.href}>
-                {link.label}
-              </a>
-            ))}
+            {footerNavigationLinks.map((link) => {
+              const isPilotAccess = link.label === "Apply for Pilot Access";
+
+              return (
+                <a
+                  key={`${link.label}-${link.href}`}
+                  href={link.href}
+                  onClick={
+                    isPilotAccess
+                      ? () => {
+                          void trackApplyForPilotClick("footer");
+                        }
+                      : undefined
+                  }
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className={styles.socials} />

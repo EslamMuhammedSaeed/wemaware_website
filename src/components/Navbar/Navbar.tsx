@@ -4,6 +4,7 @@ import {
   pilotAccessHref,
   siteNavigationLinks,
 } from "../../constants/siteNavigation";
+import { trackApplyForPilotClick } from "../../lib/analytics/analytics";
 import styles from "./Navbar.module.scss";
 
 export default function Navbar() {
@@ -53,7 +54,13 @@ export default function Navbar() {
           </div>
 
           <div className={styles.cta}>
-            <a href={pilotAccessHref} className={styles.ctaButton}>
+            <a
+              href={pilotAccessHref}
+              className={styles.ctaButton}
+              onClick={() => {
+                void trackApplyForPilotClick("navbar");
+              }}
+            >
               Apply for Pilot Access
             </a>
           </div>
@@ -92,7 +99,11 @@ export default function Navbar() {
         <a
           href={pilotAccessHref}
           className={styles.mobileCtaButton}
-          onClick={closeMobileMenu}
+          onClick={() => {
+            closeMobileMenu();
+
+            void trackApplyForPilotClick("mobile_navigation");
+          }}
         >
           Apply for Pilot Access
         </a>

@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { trackApplyForPilotClick } from "../../lib/analytics/analytics";
 import TextReveal from "../TextReveal";
 import Reveal from "../Reveal";
 import styles from "./CTA.module.scss";
@@ -35,7 +36,13 @@ export default function CTA() {
         </Reveal>
 
         <Reveal className={styles.buttons} delay={300}>
-          <a href="#request-demo" className={styles.btnPrimary}>
+          <a
+            href="#request-demo"
+            className={styles.btnPrimary}
+            onClick={() => {
+              void trackApplyForPilotClick("cta_section");
+            }}
+          >
             Request a Demo
             <svg
               width="16"
