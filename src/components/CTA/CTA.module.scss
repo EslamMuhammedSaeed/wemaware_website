@@ -4,7 +4,7 @@
   @include section-padding;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   background: $color-bg;
 }
 

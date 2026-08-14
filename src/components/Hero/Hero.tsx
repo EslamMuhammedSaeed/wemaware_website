@@ -122,7 +122,7 @@ export default function Hero() {
 
         <TextReveal
           text="building the next generation of SME credit"
-          highlightWord="credit"
+          highlightWord="SME credit"
           highlightClass={styles.highlight}
           immediate
         />
@@ -187,94 +187,92 @@ export default function Hero() {
         </div>
       </Reveal>
 
-      <motion.div
-        id="product-overview"
-        className={styles.preview}
-        style={{ y: previewY }}
-      >
-        <Reveal className={styles.previewInner} immediate delay={800}>
-          <div className={styles.previewToolbar}>
-            <span />
-            <span />
-            <span />
+      <div id="product-overview" className={styles.preview}>
+        <motion.div style={{ y: previewY }}>
+          <Reveal className={styles.previewInner} immediate delay={800}>
+            <div className={styles.previewToolbar}>
+              <span />
+              <span />
+              <span />
 
-            <div className={styles.toolbarUrl}>app.wemaware.com</div>
-          </div>
+              <div className={styles.toolbarUrl}>app.wemaware.com</div>
+            </div>
 
-          <div className={styles.videoThumbnail}>
-            {videoFailed ? (
-              <div className={styles.videoFallback}>
-                <img
-                  src={mainImg}
-                  alt="Annotated preview of the WemaWare lending platform"
-                />
+            <div className={styles.videoThumbnail}>
+              {videoFailed ? (
+                <div className={styles.videoFallback}>
+                  <img
+                    src={mainImg}
+                    alt="Annotated preview of the WemaWare lending platform"
+                  />
 
-                <div className={styles.fallbackOverlay} />
+                  <div className={styles.fallbackOverlay} />
 
-                <div className={styles.fallbackDetails}>
-                  <strong>Explore the WemaWare platform</strong>
-                </div>
-              </div>
-            ) : (
-              <>
-                <video
-                  ref={videoRef}
-                  className={styles.productVideo}
-                  controls
-                  preload="metadata"
-                  poster={mainImg}
-                  playsInline
-                  onPlay={handleVideoPlay}
-                  onPause={handleVideoPause}
-                  onTimeUpdate={handleVideoTimeUpdate}
-                  onEnded={handleVideoEnded}
-                  onError={handleVideoError}
-                >
-                  <source src={productVideo} type="video/mp4" />
-                  Your browser does not support HTML video.
-                </video>
-
-                {!isPlaying && <div className={styles.videoShade} />}
-
-                {!isPlaying && (
-                  <button
-                    type="button"
-                    className={styles.playIcon}
-                    onClick={handlePlayVideo}
-                    aria-label={
-                      hasStarted
-                        ? "Resume WemaWare product overview"
-                        : "Play WemaWare product overview"
-                    }
-                  >
-                    <svg
-                      width="38"
-                      height="38"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path d="M8 5.5v13l10-6.5L8 5.5Z" fill="currentColor" />
-                    </svg>
-                  </button>
-                )}
-
-                {!hasStarted && (
-                  <div className={styles.videoDetails}>
-                    <span className={styles.videoLabel}>Product Overview</span>
-
-                    <strong>See WemaWare in action</strong>
-
-                    <span className={styles.videoDuration}>
-                      60–90 second platform walkthrough
-                    </span>
+                  <div className={styles.fallbackDetails}>
+                    <strong>Explore the WemaWare platform</strong>
                   </div>
-                )}
-              </>
-            )}
-          </div>
-        </Reveal>
-      </motion.div>
+                </div>
+              ) : (
+                <>
+                  <video
+                    ref={videoRef}
+                    className={styles.productVideo}
+                    controls
+                    preload="metadata"
+                    poster={mainImg}
+                    playsInline
+                    onPlay={handleVideoPlay}
+                    onPause={handleVideoPause}
+                    onTimeUpdate={handleVideoTimeUpdate}
+                    onEnded={handleVideoEnded}
+                    onError={handleVideoError}
+                  >
+                    <source src={productVideo} type="video/mp4" />
+                    Your browser does not support HTML video.
+                  </video>
+
+                  {!isPlaying && <div className={styles.videoShade} />}
+
+                  {!isPlaying && (
+                    <button
+                      type="button"
+                      className={styles.playIcon}
+                      onClick={handlePlayVideo}
+                      aria-label={
+                        hasStarted
+                          ? "Resume WemaWare product overview"
+                          : "Play WemaWare product overview"
+                      }
+                    >
+                      <svg
+                        width="38"
+                        height="38"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5.5v13l10-6.5L8 5.5Z" fill="currentColor" />
+                      </svg>
+                    </button>
+                  )}
+
+                  {!hasStarted && (
+                    <div className={styles.videoDetails}>
+                      <span className={styles.videoLabel}>Product Overview</span>
+
+                      <strong>See WemaWare in action</strong>
+
+                      <span className={styles.videoDuration}>
+                        60–90 second platform walkthrough
+                      </span>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </Reveal>
+        </motion.div>
+      </div>
     </section>
   );
 }

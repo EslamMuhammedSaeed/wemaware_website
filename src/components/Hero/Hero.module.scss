@@ -6,10 +6,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: calc($spacing-4xl + 30px) $container-padding $spacing-3xl;
+  padding: calc($spacing-3xl + 20px) $container-padding $spacing-3xl;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  // `clip` (not `hidden`) so this never becomes a scroll container: anchor
+  // navigation to #product-overview would otherwise scroll the section itself,
+  // leaving the top of the hero permanently unreachable.
+  overflow: clip;
   background: $color-bg;
 }
 
@@ -36,40 +39,23 @@
   }
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: $spacing-xs;
-  padding: 0.4rem 1rem;
-  background: $color-primary-muted;
-  border: 1px solid rgba($color-primary, 0.2);
-  border-radius: $radius-full;
-  font-size: 0.85rem;
-  color: $color-teal-dark;
-  font-weight: 500;
-  margin-bottom: $spacing-lg;
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    background: $color-primary;
-    border-radius: 50%;
-  }
-}
-
 .heroLogo {
-  width: 130px;
-  height: 130px;
+  width: 104px;
+  height: 104px;
 
   font-size: 0.85rem;
 }
 
 .heading {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  // Sized so each sentence stays on one line down to ~768px wide, which keeps
+  // the CTAs above the fold on short laptop screens.
+  font-size: clamp(2rem, 4.4vw, 3rem);
   font-weight: 700;
   line-height: 1.1;
-  margin-bottom: $spacing-md;
+  max-width: 1050px;
+  margin: 0 auto $spacing-md;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: $color-text;
 
   .highlight {
@@ -82,25 +68,30 @@
     font-weight: 400;
     padding: 5px;
   }
+
+  // The side padding above protects the italic overhang from the background
+  // clip, but doubles up between two adjacent highlighted words.
+  .highlight + .highlight {
+    margin-left: -10px;
+  }
 }
 
 .subtitle {
   font-size: clamp(0.95rem, 1.5vw, 1.15rem);
   color: $color-text-secondary;
-  max-width: 580px;
+  max-width: 720px;
   margin: 0 auto $spacing-lg;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .ctaArea {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   margin-bottom: $spacing-3xl;
 
   @include respond-to(mobile) {
     width: 100%;
-    align-items: center;
   }
 }
 
@@ -118,7 +109,7 @@
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.4;
-  text-align: right;
+  text-align: center;
   box-shadow: 0 4px 18px rgba($color-navy, 0.08);
 
   strong {
@@ -128,7 +119,6 @@
 
   @include respond-to(mobile) {
     max-width: 100%;
-    text-align: center;
   }
 }
 
@@ -223,7 +213,6 @@
   width: 100%;
   max-width: 960px;
   position: relative;
-  scroll-margin-top: 110px;
 }
 
 .previewInner {

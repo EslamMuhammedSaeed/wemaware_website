@@ -2,7 +2,7 @@
 
 .howItWorks {
     position: relative;
-    overflow: hidden;
+    overflow: clip;
 
     padding: $spacing-4xl $container-padding;
 

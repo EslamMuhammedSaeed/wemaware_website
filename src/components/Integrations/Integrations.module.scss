@@ -3,7 +3,7 @@
 .integrations {
   @include section-padding;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   background: $color-bg;
 }
 

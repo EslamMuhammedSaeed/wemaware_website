@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import TextReveal from "../TextReveal";
 import Reveal from "../Reveal";
 import { useSectionParallax } from "../../hooks/useParallax";
-import { faqItems } from "./faqData";
+import { faqGroups } from "./faqData";
 import { trackApplyForPilotClick } from "../../lib/analytics/analytics";
 import styles from "./FAQ.module.scss";
 
@@ -24,6 +24,14 @@ export default function FAQ() {
         ease: [0.22, 1, 0.36, 1] as const,
       };
 
+  let runningIndex = 0;
+  const numberedGroups = faqGroups.map((group) => {
+    const startIndex = runningIndex;
+    runningIndex += group.items.length;
+
+    return { ...group, startIndex };
+  });
+
   return (
     <section id="faq" className={styles.faq} ref={ref}>
       <motion.div className={styles.container} style={{ y }}>
@@ -33,106 +41,117 @@ export default function FAQ() {
           </Reveal>
 
           <h2 className={styles.heading}>
-            <TextReveal text="Questions about WemaWare and" />
+            <TextReveal text="Everything you need to know" />
 
             <br />
 
             <TextReveal
-              text="the pilot programme"
-              highlightWord="programme"
+              text="about WemaWare today"
+              highlightWord="today"
               highlightClass={styles.highlight}
             />
           </h2>
 
           <Reveal as="p" className={styles.subtitle} delay={200}>
-            Temporary answers covering deployment, security, integrations, pilot
-            eligibility, and the transition to commercial plans.
+            Answers covering what WemaWare is, the capabilities that are live
+            today, how risk review and analysis work, and what is coming next.
           </Reveal>
         </div>
 
         <Reveal className={styles.accordion} delay={250}>
-          {faqItems.map((item, index) => {
-            const isOpen = openIndex === index;
-            const buttonId = `faq-button-${index}`;
-            const panelId = `faq-panel-${index}`;
+          {numberedGroups.map((group) => (
+            <section key={group.category} className={styles.group}>
+              <h3 className={styles.groupLabel}>{group.category}</h3>
 
-            return (
-              <article
-                key={item.question}
-                className={`${styles.item} ${isOpen ? styles.open : ""}`}
-              >
-                <h3 className={styles.question}>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    className={styles.trigger}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggleItem(index)}
-                  >
-                    <span className={styles.questionNumber}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+              <div className={styles.groupItems}>
+                {group.items.map((item, itemIndex) => {
+                  const index = group.startIndex + itemIndex;
+                  const isOpen = openIndex === index;
+                  const buttonId = `faq-button-${index}`;
+                  const panelId = `faq-panel-${index}`;
 
-                    <span className={styles.questionText}>{item.question}</span>
-
-                    <span className={styles.icon} aria-hidden="true">
-                      <span />
-                      <span />
-                    </span>
-                  </button>
-                </h3>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      className={styles.answerWrapper}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      initial={{
-                        height: 0,
-                        opacity: 0,
-                      }}
-                      animate={{
-                        height: "auto",
-                        opacity: 1,
-                      }}
-                      exit={{
-                        height: 0,
-                        opacity: 0,
-                      }}
-                      transition={answerTransition}
+                  return (
+                    <article
+                      key={item.question}
+                      className={`${styles.item} ${isOpen ? styles.open : ""}`}
                     >
-                      <motion.div
-                        className={styles.answer}
-                        initial={
-                          shouldReduceMotion
-                            ? false
-                            : {
-                                y: -8,
+                      <h4 className={styles.question}>
+                        <button
+                          id={buttonId}
+                          type="button"
+                          className={styles.trigger}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          onClick={() => toggleItem(index)}
+                        >
+                          <span className={styles.questionNumber}>
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+
+                          <span className={styles.questionText}>
+                            {item.question}
+                          </span>
+
+                          <span className={styles.icon} aria-hidden="true">
+                            <span />
+                            <span />
+                          </span>
+                        </button>
+                      </h4>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            id={panelId}
+                            className={styles.answerWrapper}
+                            role="region"
+                            aria-labelledby={buttonId}
+                            initial={{
+                              height: 0,
+                              opacity: 0,
+                            }}
+                            animate={{
+                              height: "auto",
+                              opacity: 1,
+                            }}
+                            exit={{
+                              height: 0,
+                              opacity: 0,
+                            }}
+                            transition={answerTransition}
+                          >
+                            <motion.div
+                              className={styles.answer}
+                              initial={
+                                shouldReduceMotion
+                                  ? false
+                                  : {
+                                      y: -8,
+                                    }
                               }
-                        }
-                        animate={{
-                          y: 0,
-                        }}
-                        exit={
-                          shouldReduceMotion
-                            ? undefined
-                            : {
-                                y: -6,
+                              animate={{
+                                y: 0,
+                              }}
+                              exit={
+                                shouldReduceMotion
+                                  ? undefined
+                                  : {
+                                      y: -6,
+                                    }
                               }
-                        }
-                        transition={answerTransition}
-                      >
-                        <p>{item.answer}</p>
-                      </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </article>
-            );
-          })}
+                              transition={answerTransition}
+                            >
+                              <p>{item.answer}</p>
+                            </motion.div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
         </Reveal>
 
         <Reveal className={styles.footerNote} delay={300}>
