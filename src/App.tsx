@@ -8,6 +8,7 @@ import Testimonials from "./components/Testimonials/Testimonials";
 import CTA from "./components/CTA/CTA";
 import HowItWorks from "./components/HowItWorks/HowItWorks";
 import FAQ from "./components/FAQ/FAQ";
+import ClientTestimonials from "./components/ClientTestimonials/ClientTestimonials";
 import RequestDemo from "./components/RequestDemo/RequestDemo";
 import Footer from "./components/Footer/Footer";
 
@@ -26,6 +27,7 @@ export default function App() {
         <CTA />
         <HowItWorks />
         <FAQ />
+        <ClientTestimonials />
         <RequestDemo />
       </main>
 
