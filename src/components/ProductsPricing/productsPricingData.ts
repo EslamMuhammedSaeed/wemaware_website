@@ -31,7 +31,7 @@ export interface FeatureGroup {
 export const plans: Plan[] = [
   {
     name: "Basic",
-    price: "TBD",
+    price: "$0/mo",
     trial: "1-month free trial",
     borrowerLimit: "Max 100 borrowers",
     portfolioLimit: "Max $250K portfolio",
@@ -39,7 +39,7 @@ export const plans: Plan[] = [
   },
   {
     name: "Starter",
-    price: "TBD",
+    price: "$79/mo",
     trial: "1-month free trial",
     borrowerLimit: "Max 250 borrowers",
     portfolioLimit: "Max $1M portfolio",
@@ -47,7 +47,7 @@ export const plans: Plan[] = [
   },
   {
     name: "Growth",
-    price: "TBD",
+    price: "$449/mo",
     trial: "1-month free trial",
     borrowerLimit: "Max 500 borrowers",
     portfolioLimit: "Max $2M portfolio",
@@ -56,7 +56,7 @@ export const plans: Plan[] = [
   },
   {
     name: "Scale",
-    price: "TBD",
+    price: "$749/mo",
     trial: "1-month free trial",
     borrowerLimit: "Max 2,000 borrowers",
     portfolioLimit: "Max $20M portfolio",
@@ -64,7 +64,7 @@ export const plans: Plan[] = [
   },
   {
     name: "Enterprise",
-    price: "TBD",
+    price: "Custom",
     trial: "1-month free trial",
     borrowerLimit: "Unlimited borrowers",
     portfolioLimit: "Unlimited portfolio",
