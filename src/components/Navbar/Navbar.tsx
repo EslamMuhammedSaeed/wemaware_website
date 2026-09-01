@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
-import logoImg from "../../assets/logo.png";
-import {
-  pilotAccessHref,
-  siteNavigationLinks,
-} from "../../constants/siteNavigation";
+import { useNavigate } from "react-router-dom";
+import logoImg from "../../assets/NewLogo.png";
+import { siteNavigationLinks } from "../../constants/siteNavigation";
 import { trackApplyForPilotClick } from "../../lib/analytics/analytics";
 import styles from "./Navbar.module.scss";
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -37,12 +36,17 @@ export default function Navbar() {
       >
         <div className={styles.container}>
           <a
-            href="#"
+            href="/"
             className={styles.logo}
             aria-label="WemaWare home"
-            onClick={closeMobileMenu}
+            onClick={(e) => {
+              e.preventDefault();
+              closeMobileMenu();
+              navigate("/");
+            }}
           >
             <img src={logoImg} alt="WemaWare" />
+            <span className={styles.trademark}>&reg;</span>
           </a>
 
           <div className={styles.navLinks}>
@@ -55,13 +59,25 @@ export default function Navbar() {
 
           <div className={styles.cta}>
             <a
-              href={pilotAccessHref}
+              href="/apply-pilot"
               className={styles.ctaButton}
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault();
                 void trackApplyForPilotClick("navbar");
+                navigate("/apply-pilot");
               }}
             >
               Apply for Pilot Access
+            </a>
+            <a
+              href="/ask-for-question"
+              className={styles.ctaButtonOutline}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/ask-for-question");
+              }}
+            >
+              Ask a Question
             </a>
           </div>
 
@@ -97,15 +113,28 @@ export default function Navbar() {
         ))}
 
         <a
-          href={pilotAccessHref}
+          href="/apply-pilot"
           className={styles.mobileCtaButton}
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
             closeMobileMenu();
-
             void trackApplyForPilotClick("mobile_navigation");
+            navigate("/apply-pilot");
           }}
         >
           Apply for Pilot Access
+        </a>
+
+        <a
+          href="/ask-for-question"
+          className={styles.mobileCtaButton}
+          onClick={(e) => {
+            e.preventDefault();
+            closeMobileMenu();
+            navigate("/ask-for-question");
+          }}
+        >
+          Ask a Question
         </a>
       </div>
     </>

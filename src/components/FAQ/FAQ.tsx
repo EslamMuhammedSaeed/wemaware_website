@@ -4,7 +4,6 @@ import TextReveal from "../TextReveal";
 import Reveal from "../Reveal";
 import { useSectionParallax } from "../../hooks/useParallax";
 import { faqGroups } from "./faqData";
-import { trackApplyForPilotClick } from "../../lib/analytics/analytics";
 import styles from "./FAQ.module.scss";
 
 export default function FAQ() {
@@ -159,13 +158,8 @@ export default function FAQ() {
             Still have questions about your implementation or pilot eligibility?
           </p>
 
-          <a
-            href="#request-demo"
-            onClick={() => {
-              void trackApplyForPilotClick("faq");
-            }}
-          >
-            Apply for Pilot Access
+          <a href="/ask-for-question">
+            Ask a Question
             <svg
               width="16"
               height="16"

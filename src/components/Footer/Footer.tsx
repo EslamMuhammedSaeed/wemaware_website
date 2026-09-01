@@ -1,17 +1,13 @@
 import Reveal from "../Reveal";
-import logoImg from "../../assets/logo.png";
-import {
-  pilotAccessHref,
-  siteNavigationLinks,
-} from "../../constants/siteNavigation";
-import { trackApplyForPilotClick } from "../../lib/analytics/analytics";
+import logoImg from "../../assets/NewLogo.png";
+import { siteNavigationLinks } from "../../constants/siteNavigation";
 import styles from "./Footer.module.scss";
 
 const footerNavigationLinks = [
   ...siteNavigationLinks,
   {
     label: "Apply for Pilot Access",
-    href: pilotAccessHref,
+    href: "/apply-pilot",
   },
 ];
 
@@ -21,36 +17,26 @@ export default function Footer() {
       <div className={styles.container}>
         <Reveal className={styles.top}>
           <div className={styles.brand}>
-            <a href="#" className={styles.logo} aria-label="WemaWare home">
+            <a href="/" className={styles.logo} aria-label="WemaWare home">
               <img src={logoImg} alt="WemaWare" />
+              <span className={styles.trademark}>&reg;</span>
             </a>
 
             <p className={styles.brandDesc}>
-              Empowering lenders in growth markets to profitably serve small
-              businesses with intelligent, end-to-end loan management.
+              WemaWare is a SaaS product provided by Kuo Sharper Initiative
+              LLC, USA.
             </p>
           </div>
 
           <nav className={styles.nav} aria-label="Footer navigation">
-            {footerNavigationLinks.map((link) => {
-              const isPilotAccess = link.label === "Apply for Pilot Access";
-
-              return (
-                <a
-                  key={`${link.label}-${link.href}`}
-                  href={link.href}
-                  onClick={
-                    isPilotAccess
-                      ? () => {
-                          void trackApplyForPilotClick("footer");
-                        }
-                      : undefined
-                  }
-                >
-                  {link.label}
-                </a>
-              );
-            })}
+            {footerNavigationLinks.map((link) => (
+              <a
+                key={`${link.label}-${link.href}`}
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
           <div className={styles.socials} />

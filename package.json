@@ -13,6 +13,7 @@
     "framer-motion": "^12.34.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.3",
     "sass": "^1.97.3"
   },
   "devDependencies": {

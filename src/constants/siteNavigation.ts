@@ -24,10 +24,10 @@ export const siteNavigationLinks: SiteNavigationLink[] = [
     label: "FAQ",
     href: "#faq",
   },
-  {
-    label: "Testimonials",
-    href: "#testimonials",
-  },
+  // {
+  //   label: "Testimonials",
+  //   href: "#testimonials",
+  // },
   {
     label: "Pilot Program",
     href: "#request-demo",

@@ -6,6 +6,7 @@ import {
   type FormEvent,
 } from "react";
 import Reveal from "../Reveal";
+import TermsModal from "../TermsModal/TermsModal";
 import {
   submitPilotApplication,
   type PilotApplicationFieldErrors,
@@ -210,6 +211,12 @@ export default function RequestDemo() {
 
   const [countryStatus, setCountryStatus] = useState<CountryStatus>("loading");
 
+  const [showTerms, setShowTerms] = useState(false);
+
+  const [termsAgreed, setTermsAgreed] = useState(false);
+
+  const pendingSubmitRef = useRef(false);
+
   const submitAbortRef = useRef<AbortController | null>(null);
 
   const countryAbortRef = useRef<AbortController | null>(null);
@@ -326,8 +333,17 @@ export default function RequestDemo() {
     }
 
     setErrors({});
-    setStatus("submitting");
     setFeedback("");
+
+    setShowTerms(true);
+  };
+
+  const handleTermsAgree = async () => {
+    setShowTerms(false);
+    setTermsAgreed(true);
+    pendingSubmitRef.current = true;
+
+    setStatus("submitting");
 
     submitAbortRef.current?.abort();
 
@@ -378,6 +394,10 @@ export default function RequestDemo() {
 
     setStatus("error");
     setFeedback(result.message);
+  };
+
+  const handleTermsCancel = () => {
+    setShowTerms(false);
   };
 
   const isSubmitting = status === "submitting";
@@ -839,6 +859,12 @@ export default function RequestDemo() {
           </button>
         </Reveal>
       </div>
+
+      <TermsModal
+        isOpen={showTerms}
+        onAgree={handleTermsAgree}
+        onCancel={handleTermsCancel}
+      />
     </section>
   );
 }

@@ -71,8 +71,17 @@ $navigation-breakpoint: 1180px;
 
   img {
     width: auto;
-    height: 36px;
+    height: 42px;
     display: block;
+  }
+
+  .trademark {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: $color-text;
+    position: relative;
+    top: -0.55em;
+    margin-left: 0;
   }
 }
 
@@ -148,7 +157,8 @@ $navigation-breakpoint: 1180px;
   }
 }
 
-.ctaButton {
+.ctaButton,
+.ctaButtonOutline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -375,6 +385,7 @@ $navigation-breakpoint: 1180px;
   .navLinks a,
   .navLinks a::after,
   .ctaButton,
+  .ctaButtonOutline,
   .mobileToggle,
   .mobileToggle span,
   .mobileMenu,
