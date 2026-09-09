@@ -213,7 +213,7 @@ export default function RequestDemo() {
 
   const [showTerms, setShowTerms] = useState(false);
 
-  const [termsAgreed, setTermsAgreed] = useState(false);
+  const [, setTermsAgreed] = useState(false);
 
   const pendingSubmitRef = useRef(false);
 
@@ -222,6 +222,7 @@ export default function RequestDemo() {
   const countryAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+
     const controller = new AbortController();
     countryAbortRef.current = controller;
 
@@ -427,9 +428,8 @@ export default function RequestDemo() {
         >
           {status !== "idle" && status !== "submitting" && feedback && (
             <div
-              className={`${styles.statusBanner} ${
-                status === "success" ? styles.success : styles.error
-              }`}
+              className={`${styles.statusBanner} ${status === "success" ? styles.success : styles.error
+                }`}
               role="status"
               aria-live="polite"
             >
@@ -579,8 +579,8 @@ export default function RequestDemo() {
                 {countryStatus === "loading"
                   ? "Loading countries…"
                   : countryStatus === "error"
-                  ? "Countries unavailable"
-                  : "Select a country"}
+                    ? "Countries unavailable"
+                    : "Select a country"}
               </option>
 
               {countries.map((country) => (
